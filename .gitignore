@@ -1,0 +1,6 @@
+dist/
+.sites-runtime/
+.local/
+.dev.vars*
+.env*
+node_modules/

@@ -1,0 +1,1 @@
+{"name":"xatu-mentor-guide","type":"module","private":true,"scripts":{"build":"node build.mjs","test":"node --test","dev":"node scripts/preview.mjs"}}

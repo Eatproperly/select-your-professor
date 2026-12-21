@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="西安工业大学导师选择指导平台，查找、收藏和对比导师。学生自建的导师信息平台。">
+  <title>导师库 · 西安工业大学导师选择指导平台</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a href="#directory" class="brand" aria-label="西安工业大学导师选择指导平台首页">
+        <img src="./assets/mark.svg" alt="" width="42" height="42">
+        <span class="school">西安工业大学</span><span class="brand-name">导师选择指导平台</span>
+      </a>
+      <nav aria-label="网站导航" id="nav" hidden>
+        <a href="#directory">导师库</a>
+        <a href="#compare">导师对比<span class="nav-count" id="compare-count" hidden></span></a>
+        <a href="#guide">选导指南</a>
+        <a class="saved-link" href="#saved"><span data-icon="bookmark"></span>我的收藏<span class="nav-count" id="saved-count" hidden></span></a>
+      </nav>
+      <div id="account" class="account" hidden>
+        <a id="admin-switch" href="#admin" hidden>管理端</a>
+        <button id="account-toggle" aria-controls="menu-account" aria-label="账号菜单" aria-expanded="false" data-toggle="account">
+          <span data-icon="user"></span>
+        </button>
+        <div class="account-menu menu" id="menu-account" hidden>
+          <strong id="account-role"></strong>
+          <div id="account-permission"></div>
+          <a target="_top" href="/signout-with-chatgpt?return_to=%2F"><span data-icon="out"></span>退出登录</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="welcome" class="welcome" aria-live="polite">
+      <img src="./assets/campus.webp" alt="" width="2172" height="724">
+      <h1>西安工业大学导师库</h1><p>正在验证登录状态…</p>
+    </section>
+    <div id="page-directory" hidden>
+      <section class="hero" aria-label="导师搜索">
+        <div class="hero-content">
+          <h1>寻找你的导师</h1>
+          <form id="search-form" role="search">
+            <span data-icon="search"></span>
+            <input type="search" id="search" placeholder="搜索导师姓名、学院或研究方向" autocomplete="off" aria-label="搜索导师姓名、学院或研究方向">
+            <button class="primary" type="submit">搜索</button>
+          </form>
+        </div>
+        <img class="campus" src="./assets/campus.webp" alt="" width="2172" height="724" fetchpriority="high">
+      </section>
+      <section class="filters" aria-label="筛选导师">
+        <div class="filters-group" id="filters"></div>
+        <button class="text-button reset" data-action="reset"><span data-icon="resetIcon"></span>重置筛选</button>
+      </section>
+      <div id="current-filters" class="current-filters" hidden></div>
+    </div>
+    <section id="listing" hidden aria-labelledby="list-title">
+      <div class="tools">
+        <div class="section-title">
+          <h2 id="list-title">导师列表</h2><span class="list-meta" id="list-meta" aria-live="polite"></span>
+        </div>
+        <div class="view-tools">
+          <div id="order"></div>
+          <div class="modes" role="group" aria-label="切换显示方式">
+            <button class="icon-button" data-mode="grid" aria-label="卡片视图" title="卡片视图" aria-pressed="true"><span data-icon="grid"></span></button>
+            <button class="icon-button" data-mode="list" aria-label="列表视图" title="列表视图" aria-pressed="false"><span data-icon="list"></span></button>
+          </div>
+        </div>
+      </div>
+      <div class="cards" id="cards"></div>
+    </section>
+    <section id="page-compare" class="subpage" hidden></section>
+    <section id="page-guide" class="subpage" hidden></section>
+    <section id="page-admin" class="subpage" aria-labelledby="admin-heading" hidden>
+      <div class="subhead">
+        <h2 id="admin-heading">导师管理</h2>
+        <button class="primary" data-manage="new"><span data-icon="plus"></span>新建导师</button>
+      </div>
+      <div class="admin-tools">
+        <div id="admin-tabs" aria-label="按展示状态筛选" role="group"></div>
+        <label class="admin-search"><span data-icon="search"></span><input type="search" id="admin-query" placeholder="搜索姓名、学院或专业" aria-label="搜索管理列表" autocomplete="off"></label>
+      </div>
+      <div id="admin-results" aria-live="polite"></div>
+    </section>
+    <noscript>请启用 JavaScript 查看导师库。</noscript>
+  </main>
+  <footer class="wrap">
+    <span>西安工业大学导师选择指导平台</span>
+    <span>学生自建 · 非学校官方平台</span>
+  </footer>
+  <aside id="tray" aria-label="已选对比导师" hidden></aside>
+  <dialog id="panel" aria-labelledby="panel-title"></dialog>
+  <dialog id="editor" aria-labelledby="editor-title"></dialog>
+  <div class="toast" role="status" hidden></div>
+</body>
+</html>
