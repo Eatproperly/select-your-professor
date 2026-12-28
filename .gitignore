@@ -1,6 +1,10 @@
-dist/
-.sites-runtime/
-.local/
-.dev.vars*
-.env*
-node_modules/
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+private/
+*.dump
+*.sqlite*
+*.sql
+*.log

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="night" class="loading">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,50 +7,91 @@
   <title>导师库 · 西安工业大学导师选择指导平台</title>
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./themes.css">
+  <link rel="preload" as="image" href="./assets/seasons.webp">
+  <link rel="stylesheet" href="./accounts.css">
+  <link rel="stylesheet" href="./board.css">
+  <link rel="stylesheet" href="./access.css">
+  <script defer src="./board.js"></script>
   <script defer src="./app.js"></script>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap header-content">
       <a href="#directory" class="brand" aria-label="西安工业大学导师选择指导平台首页">
-        <img src="./assets/mark.svg" alt="" width="42" height="42">
+        <svg class="brand-mark" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M4 17 24 6l20 11-20 10L4 17Z" fill="currentColor"/>
+  <path d="M9 23v10l15 8 15-8V23M24 41V27M43.7 18v12"/>
+  <path d="m15 21 9-5 9 5" stroke="var(--header)" stroke-width="2.2"/>
+  <path d="m9 27 15 8 15-8" stroke-width="2.2"/>
+</svg>
         <span class="school">西安工业大学</span><span class="brand-name">导师选择指导平台</span>
       </a>
       <nav aria-label="网站导航" id="nav" hidden>
         <a href="#directory">导师库</a>
         <a href="#compare">导师对比<span class="nav-count" id="compare-count" hidden></span></a>
         <a href="#guide">选导指南</a>
+        <a href="#board" id="board-link" hidden>留言板</a>
         <a class="saved-link" href="#saved"><span data-icon="bookmark"></span>我的收藏<span class="nav-count" id="saved-count" hidden></span></a>
       </nav>
       <div id="account" class="account" hidden>
         <a id="admin-switch" href="#admin" hidden>管理端</a>
+        <button id="theme-toggle" title="切换主题" aria-label="切换主题" data-toggle="themes" aria-controls="menu-themes" aria-expanded="false">
+          <span data-icon="palette"></span>
+        </button>
+        <div class="menu theme-menu" id="menu-themes" role="group" aria-label="选择主题" hidden>
+          <strong>选择主题</strong>
+          <div id="theme-options"></div>
+        </div>
         <button id="account-toggle" aria-controls="menu-account" aria-label="账号菜单" aria-expanded="false" data-toggle="account">
           <span data-icon="user"></span>
         </button>
         <div class="account-menu menu" id="menu-account" hidden>
           <strong id="account-role"></strong>
           <div id="account-permission"></div>
-          <a target="_top" href="/signout-with-chatgpt?return_to=%2F"><span data-icon="out"></span>退出登录</a>
+          <a href="#profile"><span data-icon="user"></span>个人中心</a>
+          <a href="#board"><span data-icon="message"></span>留言板</a>
+          <a href="#accounts" id="account-admin" hidden><span data-icon="manage"></span>会员管理</a>
+          <button id="mobile-themes" type="button" aria-label="切换主题" data-toggle="themes" aria-controls="menu-themes" aria-expanded="false">
+            <span data-icon="palette"></span>切换主题<span class="theme-name"></span><span data-icon="next"></span>
+          </button>
+          <a href="#logout" data-logout><span data-icon="out"></span>退出登录</a>
         </div>
       </div>
     </div>
   </header>
+  <div id="preview-bar" hidden>正在预览普通用户视角<a href="/#profile">返回管理员</a></div>
   <main class="wrap">
     <section id="welcome" class="welcome" aria-live="polite">
-      <img src="./assets/campus.webp" alt="" width="2172" height="724">
-      <h1>西安工业大学导师库</h1><p>正在验证登录状态…</p>
+      <div class="welcome-campus" aria-hidden="true"></div>
+      <div class="access-body">
+        <h1>西安工业大学导师库</h1>
+        <p id="access-hint">正在验证登录状态…</p>
+        <form id="access" hidden>
+          <label>用户名<input name="username" required pattern="[A-Za-z0-9_]{3,32}" maxlength="32"
+            title="3–32 位字母、数字或下划线" autocomplete="username" placeholder="字母、数字或下划线，3–32 位"></label>
+          <label>密码<input name="password" type="password" required minlength="10" maxlength="128"
+            autocomplete="current-password" placeholder="请输入密码"></label>
+          <label hidden id="confirm-row">确认密码<input name="confirm" disabled type="password"
+            autocomplete="new-password" placeholder="再次输入密码"></label>
+          <div id="access-error" role="alert"></div>
+          <button type="submit" class="primary">登录</button>
+          <div class="access-switch"><span>还没有账号？</span><button type="button" id="switch-access">免费注册</button></div>
+        </form>
+        <button class="secondary" id="retry" hidden>重新加载</button>
+      </div>
     </section>
     <div id="page-directory" hidden>
       <section class="hero" aria-label="导师搜索">
         <div class="hero-content">
-          <h1>寻找你的导师</h1>
+          <h1>寻找你的<span>导师</span></h1>
           <form id="search-form" role="search">
             <span data-icon="search"></span>
             <input type="search" id="search" placeholder="搜索导师姓名、学院或研究方向" autocomplete="off" aria-label="搜索导师姓名、学院或研究方向">
             <button class="primary" type="submit">搜索</button>
           </form>
         </div>
-        <img class="campus" src="./assets/campus.webp" alt="" width="2172" height="724" fetchpriority="high">
+        <div class="campus" aria-hidden="true"></div>
       </section>
       <section class="filters" aria-label="筛选导师">
         <div class="filters-group" id="filters"></div>
@@ -75,9 +116,22 @@
     </section>
     <section id="page-compare" class="subpage" hidden></section>
     <section id="page-guide" class="subpage" hidden></section>
+    <section id="page-board" class="subpage" hidden></section>
+    <section id="page-profile" class="subpage" hidden></section>
+    <section id="page-accounts" class="subpage" hidden>
+      <div class="subhead"><h2>会员管理</h2><a href="#admin" class="text-button"><span data-icon="book"></span>导师管理</a>
+        <button class="secondary" data-action="reload-users"><span data-icon="resetIcon"></span>刷新</button></div>
+      <div class="admin-tools">
+        <div id="member-tabs" aria-label="按会员状态筛选" role="group"></div>
+        <label class="admin-search"><span data-icon="search"></span><input id="user-query" type="search" placeholder="搜索用户编号" aria-label="搜索用户编号"></label>
+      </div>
+      <div id="users" aria-live="polite"></div>
+    </section>
     <section id="page-admin" class="subpage" aria-labelledby="admin-heading" hidden>
       <div class="subhead">
         <h2 id="admin-heading">导师管理</h2>
+        <a class="text-button" href="#board"><span data-icon="message"></span>留言管理</a>
+        <a class="text-button" href="#accounts"><span data-icon="user"></span>会员管理</a>
         <button class="primary" data-manage="new"><span data-icon="plus"></span>新建导师</button>
       </div>
       <div class="admin-tools">
@@ -93,6 +147,7 @@
     <span>学生自建 · 非学校官方平台</span>
   </footer>
   <aside id="tray" aria-label="已选对比导师" hidden></aside>
+  <dialog id="board-modal" aria-labelledby="board-title"></dialog>
   <dialog id="panel" aria-labelledby="panel-title"></dialog>
   <dialog id="editor" aria-labelledby="editor-title"></dialog>
   <div class="toast" role="status" hidden></div>
